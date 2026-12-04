@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Oxford Attendance</title><meta name="theme-color" content="#12294D"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Oxford Attendance</title><meta name="theme-color" content="#12294D"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>
 :root{--bg:#F3F5F9;--sf:#fff;--fg:#14181F;--mu:#5B6676;--ln:#DDE2EA;--ac:#0E7FA8;--br:#12294D;--ai:#fff;--pr:#177A50;--pb:#E1F3E9;--ab:#BC3232;--abb:#FBE6E5;--wn:#9A5F06;--wb:#FCEFD6;--wo:#D9F5C9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F131B;--sf:#171C26;--fg:#E8ECF3;--mu:#98A3B5;--ln:#283042;--ac:#5CC8EC;--br:#C8A24A;--ai:#0F131B;--pr:#55C98F;--pb:#12332A;--ab:#FF8F89;--abb:#3A1B1D;--wn:#F0B24A;--wb:#3A2B10;--wo:#1E4A33;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0F131B;--sf:#171C26;--fg:#E8ECF3;--mu:#98A3B5;--ln:#283042;--ac:#5CC8EC;--br:#C8A24A;--ai:#0F131B;--pr:#55C98F;--pb:#12332A;--ab:#FF8F89;--abb:#3A1B1D;--wn:#F0B24A;--wb:#3A2B10;--wo:#1E4A33;color-scheme:dark}
@@ -42,6 +42,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:8px 0}
 <div class="demo"><span class="g">Test: <span id="clk"></span></span><button class="sb" data-a="skip" data-v="10">+10 min</button><button class="sb" data-a="skip" data-v="30">+30 min</button><button class="sb" data-a="rst">Reset today</button></div>
 <div class="strip" id="strip"></div></div><main id="view"><div class="empty"><b>Loading…</b>Please wait</div></main></div>
 <nav class="tabs"><div id="tabs"></div></nav><div class="toast" id="toast" role="status"></div>
+<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getFirestore,collection,doc,onSnapshot,setDoc,addDoc,updateDoc,deleteDoc,query,where as wh} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
